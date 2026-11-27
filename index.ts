@@ -1,0 +1,1 @@
+import {tamagochi} from './classes';
