@@ -1,0 +1,31 @@
+import { readFile, rm, writeFile } from 'node:fs/promises';
+import { Tamagotchi } from './tamagotchi.js';
+import { Sueleymann, Henrik, JanFath } from './subclasses.js';
+import type { SaveData } from './types.js';
+
+const SAVE_FILE = 'savegame.json'
+
+export function createTamagotchi(name: string, hunger?: number, mood?: number, energy?: number): Tamagotchi {
+    let petToBeCreated: Tamagotchi = new Sueleymann(name, hunger, mood, energy);
+    if (name === 'Henrik') petToBeCreated = new Henrik(name, hunger, mood, energy);
+    if (name === 'Jan') petToBeCreated = new JanFath(name, hunger, mood, energy);
+
+    return petToBeCreated
+}
+
+export async function saveGame(tamagotchi: Tamagotchi): Promise<void> {
+    await writeFile(SAVE_FILE, JSON.stringify(tamagotchi.saveFile(), null, 2), 'utf-8');
+}
+
+export async function loadGame(): Promise<Tamagotchi | null> {
+    try {
+        const data = JSON.parse(await readFile(SAVE_FILE, 'utf-8')) as SaveData;
+        return createTamagotchi(data.name, data.hunger, data.mood, data.energy);
+    } catch {
+        return null;
+    }
+}
+
+export async function deleteSaveFile() {
+    await rm(SAVE_FILE, { force: true });
+}

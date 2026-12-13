@@ -1,0 +1,82 @@
+import type { ITamagotchi, Result, SaveData, State } from './types.js';
+
+export abstract class Tamagotchi implements ITamagotchi {
+    private hungerValue: number;
+    private moodValue: number;
+    private energyValue: number;
+    readonly name: string;
+    protected abstract readonly hungerPerRound: number;
+
+    constructor(name: string, hunger: number, mood: number, energy: number) {
+        this.hungerValue = hunger;
+        this.moodValue = mood;
+        this.energyValue = energy;
+        this.name = name;
+    }
+
+    private static limit(value: number): number {
+        return Math.max(0, Math.min(100, Math.round(value)));
+    }
+
+    get hunger(): number { return this.hungerValue; }
+    get mood(): number { return this.moodValue; }
+    get energy(): number { return this.energyValue; }
+
+    get currentState(): State {
+        if (this.hungerValue === 100 || this.energyValue === 0 || this.moodValue === 0) {
+            return 'RIP';
+        }
+        if (this.moodValue <= 15) return 'SAUER';
+        if (this.energyValue <= 15) return 'MÜDI';
+        return 'GESUND UND MUNTER';
+    }
+
+    feed(): Result {
+        if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
+        if (this.hungerValue === 0) {
+            return {success: false, message: this.name + ' ist voll... Er will nicht essen..'};
+        }
+        this.hungerValue = Tamagotchi.limit(this.hungerValue - 10);
+        this.moodValue = Tamagotchi.limit(this.moodValue + 5);
+
+        return {success: true, message: this.name + ' hat gespeist!'}
+    }
+
+    play(): Result {
+        if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
+        if (this.currentState === 'MÜDI') return {success: false, message: this.name + ' ist zu müde zum spielen...'}
+        this.moodValue = Tamagotchi.limit(this.moodValue + 10);
+        this.energyValue = Tamagotchi.limit(this.energyValue - 5);
+        this.hungerValue = Tamagotchi.limit(this.hungerValue + 5);
+
+        return {success: true, message: this.name + ' hat ganz toll gespielt!'};
+    }
+
+    sleep(): Result {
+        if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
+        if (this.energyValue >= 95) {
+            return {success: false, message: this.name + ' kann nicht schlafen, er hat viel zu viel Energie!'}
+        }
+        this.energyValue = Tamagotchi.limit(this.energyValue + 10);
+        this.hungerValue = Tamagotchi.limit(this.hungerValue + 5);
+        this.moodValue = Tamagotchi.limit(this.moodValue + 5);
+
+        return {success: true, message: this.name + ' hat geschlafen!!'};
+    }
+
+    roundIncrease(): void {
+        if (this.currentState === 'RIP') return;
+        this.hungerValue = Tamagotchi.limit(this.hungerValue + this.hungerPerRound);
+        this.energyValue = Tamagotchi.limit(this.energyValue - 5);
+        this.moodValue = Tamagotchi.limit(this.moodValue - 5);
+    }
+
+    saveFile(): SaveData {
+        return {
+            name: this.name,
+            hunger: this.hungerValue,
+            mood: this.moodValue,
+            energy: this.energyValue,
+        };
+    }
+}
