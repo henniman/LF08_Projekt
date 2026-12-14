@@ -5,7 +5,7 @@ import { createTamagotchi, deleteSaveFile, loadGame, saveGame } from './storage.
 import type { IResult } from './types.js';
 import { JanFath } from './subclasses.js';
 
-const rl = createInterface({input: stdin, output: stdout});
+const READ_LINE = createInterface({input: stdin, output: stdout});
 
 // Der folgende Inhalt wurde von KI generiert
 function bar(value: number): string {
@@ -24,7 +24,7 @@ function showStatus(tamagotchi: Tamagotchi): void {
 
 async function chooseYourFighter(): Promise<Tamagotchi> {
     console.log('CHOOSE YOUR FIGHTER! [1] Süleymann  [2] Henrik  [3] Jan');
-    const CHOICE = (await rl.question('> ')).trim()
+    const CHOICE = (await READ_LINE.question('> ')).trim()
     if (CHOICE === '2') return createTamagotchi('Henrik');
     if (CHOICE === '3') return createTamagotchi('Jan');
     return createTamagotchi('Süleymann');
@@ -35,7 +35,7 @@ async function main(): Promise<void> {
 
     while (TAMAGOTCHI.currentState !== 'RIP') {
         showStatus(TAMAGOTCHI);
-        const choice = (await rl.question('> ')).trim();
+        const choice = (await READ_LINE.question('> ')).trim();
 
         let result: IResult;
         if (choice === '1') result = TAMAGOTCHI.feed();
@@ -44,7 +44,7 @@ async function main(): Promise<void> {
         else if (choice === '0') {
             await saveGame(TAMAGOTCHI);
             console.log('Gespeichert. Bis bald!');
-            rl.close();
+            READ_LINE.close();
             return;
         } else {
             console.log('Ungültige Eingabe.');
@@ -57,7 +57,7 @@ async function main(): Promise<void> {
 
     console.log(`\n${TAMAGOTCHI.name} ist leider gestorben. RIP.\n`);
     await deleteSaveFile();
-    rl.close();
+    READ_LINE.close();
 }
 
 await main();

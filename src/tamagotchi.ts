@@ -23,7 +23,7 @@ export abstract class Tamagotchi implements ITamagotchi {
     get energy(): number { return this.energyValue; }
 
     get currentState(): State {
-        if (this.hungerValue === 100 || this.energyValue === 0 || this.moodValue === 0) {
+        if (this.hungerValue === 0 || this.energyValue === 0 || this.moodValue === 0) {
             return 'RIP';
         }
         if (this.moodValue <= 15) return 'SAUER';
@@ -33,10 +33,10 @@ export abstract class Tamagotchi implements ITamagotchi {
 
     feed(): IResult {
         if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
-        if (this.hungerValue === 0) {
+        if (this.hungerValue === 100) {
             return {success: false, message: this.name + ' ist voll... Er will nicht essen..'};
         }
-        this.hungerValue = Tamagotchi.limit(this.hungerValue - 10);
+        this.hungerValue = Tamagotchi.limit(this.hungerValue + 10);
         this.moodValue = Tamagotchi.limit(this.moodValue + 5);
 
         return {success: true, message: this.name + ' hat gespeist!'}
@@ -47,7 +47,7 @@ export abstract class Tamagotchi implements ITamagotchi {
         if (this.currentState === 'MÜDI') return {success: false, message: this.name + ' ist zu müde zum spielen...'}
         this.moodValue = Tamagotchi.limit(this.moodValue + 10);
         this.energyValue = Tamagotchi.limit(this.energyValue - 5);
-        this.hungerValue = Tamagotchi.limit(this.hungerValue + 5);
+        this.hungerValue = Tamagotchi.limit(this.hungerValue - 5);
 
         return {success: true, message: this.name + ' hat ganz toll gespielt!'};
     }
@@ -58,7 +58,7 @@ export abstract class Tamagotchi implements ITamagotchi {
             return {success: false, message: this.name + ' kann nicht schlafen, er hat viel zu viel Energie!'}
         }
         this.energyValue = Tamagotchi.limit(this.energyValue + 10);
-        this.hungerValue = Tamagotchi.limit(this.hungerValue + 5);
+        this.hungerValue = Tamagotchi.limit(this.hungerValue - 5);
         this.moodValue = Tamagotchi.limit(this.moodValue + 5);
 
         return {success: true, message: this.name + ' hat geschlafen!!'};
@@ -66,7 +66,7 @@ export abstract class Tamagotchi implements ITamagotchi {
 
     roundIncrease(): void {
         if (this.currentState === 'RIP') return;
-        this.hungerValue = Tamagotchi.limit(this.hungerValue + this.hungerPerRound);
+        this.hungerValue = Tamagotchi.limit(this.hungerValue - this.hungerPerRound);
         this.energyValue = Tamagotchi.limit(this.energyValue - 5);
         this.moodValue = Tamagotchi.limit(this.moodValue - 5);
     }

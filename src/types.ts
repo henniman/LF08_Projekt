@@ -1,5 +1,4 @@
 export type State = 'RIP' | 'SAUER' | 'MÜDI' | 'GESUND UND MUNTER'; 
-export type TamagotchiType = 'sueleymann' | 'henrik' | 'janfath';
 
 export interface ITamagotchi {
     readonly hunger: number;
