@@ -6,19 +6,19 @@ export interface ITamagotchi {
     readonly mood: number;
     readonly energy: number;
 
-    feed(): Result;
-    play(): Result;
-    sleep(): Result;
+    feed(): IResult;
+    play(): IResult;
+    sleep(): IResult;
 }
 
-export interface SaveData {
+export interface ISaveData {
     name: string;
     hunger: number;
     mood: number;
     energy: number;
 }
 
-export interface Result {
+export interface IResult {
     success: boolean;
     message: string;
 }

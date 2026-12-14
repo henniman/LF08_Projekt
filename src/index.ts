@@ -2,10 +2,10 @@ import { stdin, stdout } from 'node:process';
 import { createInterface } from 'node:readline/promises';
 import type { Tamagotchi } from './tamagotchi.js';
 import { createTamagotchi, deleteSaveFile, loadGame, saveGame } from './storage.js';
-import type { Result } from './types.js';
+import type { IResult } from './types.js';
 import { JanFath } from './subclasses.js';
 
-const INTERFACE = createInterface({input: stdin, output: stdout});
+const rl = createInterface({input: stdin, output: stdout});
 
 // Der folgende Inhalt wurde von KI generiert
 function bar(value: number): string {
@@ -24,7 +24,7 @@ function showStatus(tamagotchi: Tamagotchi): void {
 
 async function chooseYourFighter(): Promise<Tamagotchi> {
     console.log('CHOOSE YOUR FIGHTER! [1] Süleymann  [2] Henrik  [3] Jan');
-    const CHOICE = (await INTERFACE.question('> ')).trim()
+    const CHOICE = (await rl.question('> ')).trim()
     if (CHOICE === '2') return createTamagotchi('Henrik');
     if (CHOICE === '3') return createTamagotchi('Jan');
     return createTamagotchi('Süleymann');
@@ -35,16 +35,16 @@ async function main(): Promise<void> {
 
     while (TAMAGOTCHI.currentState !== 'RIP') {
         showStatus(TAMAGOTCHI);
-        const choice = (await INTERFACE.question('> ')).trim();
+        const choice = (await rl.question('> ')).trim();
 
-        let result: Result;
+        let result: IResult;
         if (choice === '1') result = TAMAGOTCHI.feed();
         else if (choice === '2') result = TAMAGOTCHI.play();
         else if (choice === '3') result = TAMAGOTCHI.sleep();
         else if (choice === '0') {
             await saveGame(TAMAGOTCHI);
             console.log('Gespeichert. Bis bald!');
-            INTERFACE.close();
+            rl.close();
             return;
         } else {
             console.log('Ungültige Eingabe.');
@@ -57,7 +57,7 @@ async function main(): Promise<void> {
 
     console.log(`\n${TAMAGOTCHI.name} ist leider gestorben. RIP.\n`);
     await deleteSaveFile();
-    INTERFACE.close();
+    rl.close();
 }
 
 await main();

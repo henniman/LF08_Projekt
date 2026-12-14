@@ -1,4 +1,4 @@
-import type { ITamagotchi, Result, SaveData, State } from './types.js';
+import type { ITamagotchi, IResult, ISaveData, State } from './types.js';
 
 export abstract class Tamagotchi implements ITamagotchi {
     private hungerValue: number;
@@ -31,7 +31,7 @@ export abstract class Tamagotchi implements ITamagotchi {
         return 'GESUND UND MUNTER';
     }
 
-    feed(): Result {
+    feed(): IResult {
         if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
         if (this.hungerValue === 0) {
             return {success: false, message: this.name + ' ist voll... Er will nicht essen..'};
@@ -42,7 +42,7 @@ export abstract class Tamagotchi implements ITamagotchi {
         return {success: true, message: this.name + ' hat gespeist!'}
     }
 
-    play(): Result {
+    play(): IResult {
         if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
         if (this.currentState === 'MÜDI') return {success: false, message: this.name + ' ist zu müde zum spielen...'}
         this.moodValue = Tamagotchi.limit(this.moodValue + 10);
@@ -52,7 +52,7 @@ export abstract class Tamagotchi implements ITamagotchi {
         return {success: true, message: this.name + ' hat ganz toll gespielt!'};
     }
 
-    sleep(): Result {
+    sleep(): IResult {
         if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
         if (this.energyValue >= 95) {
             return {success: false, message: this.name + ' kann nicht schlafen, er hat viel zu viel Energie!'}
@@ -71,7 +71,7 @@ export abstract class Tamagotchi implements ITamagotchi {
         this.moodValue = Tamagotchi.limit(this.moodValue - 5);
     }
 
-    saveFile(): SaveData {
+    saveFile(): ISaveData {
         return {
             name: this.name,
             hunger: this.hungerValue,

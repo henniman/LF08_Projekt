@@ -1,7 +1,7 @@
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { Tamagotchi } from './tamagotchi.js';
 import { Sueleymann, Henrik, JanFath } from './subclasses.js';
-import type { SaveData } from './types.js';
+import type { ISaveData } from './types.js';
 
 const SAVE_FILE = 'savegame.json'
 
@@ -19,7 +19,7 @@ export async function saveGame(tamagotchi: Tamagotchi): Promise<void> {
 
 export async function loadGame(): Promise<Tamagotchi | null> {
     try {
-        const data = JSON.parse(await readFile(SAVE_FILE, 'utf-8')) as SaveData;
+        const data = JSON.parse(await readFile(SAVE_FILE, 'utf-8')) as ISaveData;
         return createTamagotchi(data.name, data.hunger, data.mood, data.energy);
     } catch {
         return null;
