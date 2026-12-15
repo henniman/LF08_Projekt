@@ -50,7 +50,7 @@ export abstract class Tamagotchi implements ITamagotchi {
         this.energyValue = Tamagotchi.limit(this.energyValue - 5);
         this.hungerValue = Tamagotchi.limit(this.hungerValue - 5);
 
-        return {success: true, message: this.name + ' hat ganz toll gespielt!'};
+        return {success: true, message: this.name + ' hat ganz toll mit dem ' + toy.name + ' gespielt!'};
     }
 
     sleep(): IResult {

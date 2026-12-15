@@ -34,9 +34,11 @@ function showStatus(tamagotchi: Tamagotchi): void {
 async function chooseYourFighter(): Promise<Tamagotchi> {
     console.log('CHOOSE YOUR FIGHTER! [1] Süleyman  [2] Henrik  [3] Jan');
     const CHOICE = (await READ_LINE.question('> ')).trim()
+    if (CHOICE === '1') return createTamagotchi('Süleyman');
     if (CHOICE === '2') return createTamagotchi('Henrik');
     if (CHOICE === '3') return createTamagotchi('Jan');
-    return createTamagotchi('Süleyman');
+    console.log('Ungültige Auswahl');
+    return chooseYourFighter();
 }
 
 async function main(): Promise<void> {
@@ -47,8 +49,38 @@ async function main(): Promise<void> {
         const choice = (await READ_LINE.question('> ')).trim();
 
         let result: IResult;
-        if (choice === '1') result = TAMAGOTCHI.feed(pizza);
-        else if (choice === '2') result = TAMAGOTCHI.play(playstation5);
+        if (choice === '1') {
+            console.log('Wähle eine Nahrung:');
+            const foods = INVENTORY.filter((item): item is Food => item.itemType === 'FOOD');
+            foods.forEach((food, index) => {
+                console.log(`[${index + 1}] ${food.name}`);
+            });
+            const foodChoice = (await READ_LINE.question('> ')).trim();
+            const foodIndex = Number(foodChoice) - 1;
+            const selectedFood = foods[foodIndex] ?? foods.find((food) => food.name === foodChoice);
+            if (selectedFood) {
+                result = TAMAGOTCHI.feed(selectedFood);
+            } else {
+                console.log('Ungültige Auswahl.');
+                continue;
+            }
+        }
+        else if (choice === '2') {
+            console.log('Wähle ein Spielzeug:');
+            const toys = INVENTORY.filter((item): item is Toy => item.itemType === 'TOY');
+            toys.forEach((toy, index) => {
+                console.log(`[${index + 1}] ${toy.name}`);
+            });
+            const toyChoice = (await READ_LINE.question('> ')).trim();
+            const toyIndex = Number(toyChoice) - 1;
+            const selectedToy = toys[toyIndex] ?? toys.find((toy) => toy.name === toyChoice);
+            if (selectedToy) {
+                result = TAMAGOTCHI.play(selectedToy);
+            } else {
+                console.log('Ungültige Auswahl.');
+                continue;
+            }
+        }
         else if (choice === '3') result = TAMAGOTCHI.sleep();
         else if (choice === '0') {
             await saveGame(TAMAGOTCHI);
