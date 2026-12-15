@@ -32,11 +32,11 @@ function showStatus(tamagotchi: Tamagotchi): void {
 }
 
 async function chooseYourFighter(): Promise<Tamagotchi> {
-    console.log('CHOOSE YOUR FIGHTER! [1] Süleymann  [2] Henrik  [3] Jan');
+    console.log('CHOOSE YOUR FIGHTER! [1] Süleyman  [2] Henrik  [3] Jan');
     const CHOICE = (await READ_LINE.question('> ')).trim()
     if (CHOICE === '2') return createTamagotchi('Henrik');
     if (CHOICE === '3') return createTamagotchi('Jan');
-    return createTamagotchi('Süleymann');
+    return createTamagotchi('Süleyman');
 }
 
 async function main(): Promise<void> {

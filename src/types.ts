@@ -1,5 +1,4 @@
 import type { Tamagotchi } from "./tamagotchi.js";
-import type { Food, Toy } from "./usables.js";
 
 export type State = 'RIP' | 'SAUER' | 'MÜDI' | 'GESUND UND MUNTER'; 
 export type ItemCategory = 'FOOD' | 'TOY'
