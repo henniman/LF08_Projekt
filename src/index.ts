@@ -50,7 +50,7 @@ async function main(): Promise<void> {
 
         let result: IResult;
         if (choice === '1') {
-            console.log('Wähle eine Nahrung:');
+            console.log('was darfs sinn?:');
             const foods = INVENTORY.filter((item): item is Food => item.itemType === 'FOOD');
             foods.forEach((food, index) => {
                 console.log(`[${index + 1}] ${food.name}`);

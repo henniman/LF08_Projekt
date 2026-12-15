@@ -40,12 +40,12 @@ export abstract class Tamagotchi implements ITamagotchi {
         this.hungerValue = Tamagotchi.limit(this.hungerValue + food.value);
         this.moodValue = Tamagotchi.limit(this.moodValue + 5);
 
-        return {success: true, message: this.name + ' hat gespeist!'}
+        return {success: true, message: this.name + ' hat ' + food.name + ' gespeist!'};
     }
 
     play(toy: Toy): IResult {
         if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
-        if (this.currentState === 'MÜDI') return {success: false, message: this.name + ' ist zu müde zum spielen...'}
+        if (this.currentState === 'MÜDI') return {success: false, message: this.name + ' ist zu müde um mit dem ' + toy.name + ' zu spielen...'}
         this.moodValue = Tamagotchi.limit(this.moodValue + toy.value);
         this.energyValue = Tamagotchi.limit(this.energyValue - 5);
         this.hungerValue = Tamagotchi.limit(this.hungerValue - 5);
