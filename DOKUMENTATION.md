@@ -9,7 +9,7 @@ Ein Konsolenspiel, in dem man ein virtuelles Haustier versorgt. Beim Start wird 
 ## Starten
 
 1. Node.js installieren, im Projektordner `npm install` ausführen.
-2. Mit `npm start` starten \[Startbefehl ggf. anpassen\]. Die Steuerung erfolgt über Zahleneingaben im Menü.
+2. Mit `npm start` starten. Die Steuerung erfolgt über Zahleneingaben im Menü.
 
 ## Klassen und ihre Aufgaben
 
