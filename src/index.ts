@@ -2,10 +2,19 @@ import { stdin, stdout } from 'node:process';
 import { createInterface } from 'node:readline/promises';
 import type { Tamagotchi } from './tamagotchi.js';
 import { createTamagotchi, deleteSaveFile, loadGame, saveGame } from './storage.js';
-import type { IResult } from './types.js';
+import type { IResult, ItemCategory, IUsable } from './types.js';
 import { JanFath } from './subclasses.js';
+import { Food, Toy } from './usables.js';
 
 const READ_LINE = createInterface({input: stdin, output: stdout});
+
+let pizza = new Food('Pizza', 15);
+let kaka = new Food('Kaka', -7);
+
+let klingelDings = new Toy('Klingel Ding', 4);
+let playstation5 = new Toy('Playstation 5', 15)
+
+const INVENTORY: IUsable[] = [pizza, kaka, klingelDings, playstation5]
 
 // Der folgende Inhalt wurde von KI generiert
 function bar(value: number): string {
@@ -23,11 +32,11 @@ function showStatus(tamagotchi: Tamagotchi): void {
 }
 
 async function chooseYourFighter(): Promise<Tamagotchi> {
-    console.log('CHOOSE YOUR FIGHTER! [1] Süleymann  [2] Henrik  [3] Jan');
+    console.log('CHOOSE YOUR FIGHTER! [1] Süleyman  [2] Henrik  [3] Jan');
     const CHOICE = (await READ_LINE.question('> ')).trim()
     if (CHOICE === '2') return createTamagotchi('Henrik');
     if (CHOICE === '3') return createTamagotchi('Jan');
-    return createTamagotchi('Süleymann');
+    return createTamagotchi('Süleyman');
 }
 
 async function main(): Promise<void> {
@@ -38,8 +47,8 @@ async function main(): Promise<void> {
         const choice = (await READ_LINE.question('> ')).trim();
 
         let result: IResult;
-        if (choice === '1') result = TAMAGOTCHI.feed();
-        else if (choice === '2') result = TAMAGOTCHI.play();
+        if (choice === '1') result = TAMAGOTCHI.feed(pizza);
+        else if (choice === '2') result = TAMAGOTCHI.play(playstation5);
         else if (choice === '3') result = TAMAGOTCHI.sleep();
         else if (choice === '0') {
             await saveGame(TAMAGOTCHI);

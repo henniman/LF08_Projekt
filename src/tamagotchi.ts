@@ -1,11 +1,12 @@
 import type { ITamagotchi, IResult, ISaveData, State } from './types.js';
+import type { Food, Toy } from './usables.js';
 
 export abstract class Tamagotchi implements ITamagotchi {
     private hungerValue: number;
     private moodValue: number;
     private energyValue: number;
     readonly name: string;
-    protected abstract readonly hungerPerRound: number;
+    abstract readonly hungerPerRound: number;
 
     constructor(name: string, hunger: number, mood: number, energy: number) {
         this.hungerValue = hunger;
@@ -31,21 +32,21 @@ export abstract class Tamagotchi implements ITamagotchi {
         return 'GESUND UND MUNTER';
     }
 
-    feed(): IResult {
+    feed(food: Food): IResult {
         if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
         if (this.hungerValue === 100) {
             return {success: false, message: this.name + ' ist voll... Er will nicht essen..'};
         }
-        this.hungerValue = Tamagotchi.limit(this.hungerValue + 10);
+        this.hungerValue = Tamagotchi.limit(this.hungerValue + food.value);
         this.moodValue = Tamagotchi.limit(this.moodValue + 5);
 
         return {success: true, message: this.name + ' hat gespeist!'}
     }
 
-    play(): IResult {
+    play(toy: Toy): IResult {
         if (this.currentState === 'RIP') return {success: false, message: 'Affe tot'};
         if (this.currentState === 'MÜDI') return {success: false, message: this.name + ' ist zu müde zum spielen...'}
-        this.moodValue = Tamagotchi.limit(this.moodValue + 10);
+        this.moodValue = Tamagotchi.limit(this.moodValue + toy.value);
         this.energyValue = Tamagotchi.limit(this.energyValue - 5);
         this.hungerValue = Tamagotchi.limit(this.hungerValue - 5);
 

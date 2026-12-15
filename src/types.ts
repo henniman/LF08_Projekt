@@ -1,13 +1,14 @@
+import type { Tamagotchi } from "./tamagotchi.js";
+
 export type State = 'RIP' | 'SAUER' | 'MÜDI' | 'GESUND UND MUNTER'; 
+export type ItemCategory = 'FOOD' | 'TOY'
 
 export interface ITamagotchi {
     readonly hunger: number;
     readonly mood: number;
     readonly energy: number;
-
-    feed(): IResult;
-    play(): IResult;
-    sleep(): IResult;
+    readonly name: string;
+    readonly hungerPerRound: number;
 }
 
 export interface ISaveData {
@@ -20,4 +21,13 @@ export interface ISaveData {
 export interface IResult {
     success: boolean;
     message: string;
+}
+
+export interface IUsable {
+    itemType: ItemCategory;
+    consumedOnUse: boolean;
+    name: string;
+    value: number;
+
+    use(tamagotchi: Tamagotchi): IResult;
 }
