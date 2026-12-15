@@ -6,11 +6,11 @@ import type { ISaveData } from './types.js';
 const SAVE_FILE = 'savegame.json'
 
 export function createTamagotchi(name: string, hunger?: number, mood?: number, energy?: number): Tamagotchi {
-    let petToBeCreated: Tamagotchi = new Sueleymann(name, hunger, mood, energy);
-    if (name === 'Henrik') petToBeCreated = new Henrik(name, hunger, mood, energy);
-    if (name === 'Jan') petToBeCreated = new JanFath(name, hunger, mood, energy);
+    let tamagotchiCreation: Tamagotchi = new Sueleymann(name, hunger, mood, energy);
+    if (name === 'Henrik') tamagotchiCreation = new Henrik(name, hunger, mood, energy);
+    if (name === 'Jan') tamagotchiCreation = new JanFath(name, hunger, mood, energy);
 
-    return petToBeCreated
+    return tamagotchiCreation
 }
 
 export async function saveGame(tamagotchi: Tamagotchi): Promise<void> {
